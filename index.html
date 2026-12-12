@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz Game</title>
+</head>
+<body>
+  <h1>Quiz Game</h1>
+  <p id="question"></p>
+  <div id="options"></div>
+  <p id="result"></p>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+  <script>
+    const questions = [
+      { question: "What is the full form of AI?", options: ["Automatic Internet", "Artificial Intelligence", "Advanced Input"], answer: 1 },
+      { question: "What is the full form of AWS?", options: ["Amazon Web Services", "Apple Web System", "Auto Work Software"], answer: 0 }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = questions[current];
+      document.getElementById("question").textContent = q.question;
+      document.getElementById("result").textContent = "";
+
+      const box = document.getElementById("options");
+      box.innerHTML = "";
+
+      for (let i = 0; i < q.options.length; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = q.options[i];
+        btn.onclick = function () { check(i); };
+        box.appendChild(btn);
+      }
+    }
+
+    function check(i) {
+      if (i === questions[current].answer) {
+        score = score + 1;
+        document.getElementById("result").textContent = "Correct!";
+      } else {
+        document.getElementById("result").textContent = "Wrong!";
+      }
+    }
+
+    function nextQuestion() {
+      current = current + 1;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("question").textContent = "Finished! Score: " + score + " out of " + questions.length;
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").textContent = "";
+        document.getElementById("nextBtn").style.display = "none";
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
